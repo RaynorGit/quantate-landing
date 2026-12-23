@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0a0d12">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#070a0e">
   <meta name="description" content="Your own quant, by your side. Quantate is coming soon.">
   <meta property="og:title" content="Quantate — Coming soon">
   <meta property="og:description" content="Your own quant, by your side.">
@@ -11,7 +11,8 @@
   <title>Quantate — Coming soon</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" as="font" href="DMSans.woff" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=waitlist-1">
+  <script defer src="waitlist.js"></script>
 </head>
 <body>
   <main>
@@ -20,7 +21,22 @@
       <h1>Quantate</h1>
       <p>Your own quant, by your side.</p>
     </div>
-    <p class="release">Coming soon</p>
+    <div class="signup">
+      <button class="reveal" type="button" aria-expanded="false" aria-controls="signup" hidden>
+        Join the waitlist
+        <svg aria-hidden="true" viewBox="0 0 26 16" width="26" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8H24M18 2l6 6-6 6"/></svg>
+      </button>
+      <form id="signup" method="post" action="https://app.kit.com/forms/10375841/subscriptions" aria-label="Join the Quantate waitlist" hidden>
+        <input type="email" name="email_address" required maxlength="254" placeholder="Email address" aria-label="Email address" autocomplete="email" spellcheck="false" autocapitalize="none" enterkeyhint="send">
+        <button class="submit" type="submit">
+          <span>Join waitlist</span>
+          <svg aria-hidden="true" viewBox="0 0 26 16" width="26" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8H24M18 2l6 6-6 6"/></svg>
+        </button>
+      </form>
+      <p class="error" role="alert" hidden></p>
+      <p class="result" role="status" tabindex="-1" hidden>You’re on the list.</p>
+      <noscript>Enable JavaScript to join the waitlist.</noscript>
+    </div>
   </main>
 </body>
 </html>

@@ -78,21 +78,126 @@ h1 {
   letter-spacing: -.012em;
   text-wrap: balance;
 }
-.release {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  bottom: max(4.6%, 1rem + env(safe-area-inset-bottom));
-  padding-left: .24em;
-  color: #e7e9ec;
-  font-size: clamp(.78rem, 1.04vw, .9375rem);
-  font-weight: 500;
-  line-height: 1.2;
-  text-transform: uppercase;
-  letter-spacing: .24em;
+[hidden] { display: none !important }
+button, input {
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  background: none;
+  min-height: 3rem;
+  padding: 0;
+  border: none;
+  letter-spacing: -.015em;
 }
-@media (max-height: 480px) {
-  .intro { top: 32%; }
-  .intro p { font-size: 1rem; margin-top: .65rem; }
-  .release { font-size: .75rem; bottom: max(3.6%, .75rem + env(safe-area-inset-bottom)); }
+button {
+  display: inline-flex;
+  gap: .86rem;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-weight: 550;
+  cursor: pointer;
+}
+button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+button svg { transition: transform 240ms ease }
+@media (hover:hover) {
+  .reveal:hover svg, .submit:hover svg { transform: translateX(4px) }
+}
+input { min-width: 0; width: 100%; flex: 1; outline: none; font-size: max(1rem, 1em); font-weight: 415 }
+input::placeholder { color: inherit; opacity: .72 }
+form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.2rem;
+  position: relative;
+  border-bottom: 1px solid;
+  border-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+form::after {
+  content:"";
+  position:absolute;
+  bottom:-1px;
+  left:0;
+  width:100%;
+  height:1px;
+  background: currentColor;
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .34s ease;
+}
+form:focus-within::after { transform:scaleX(1) }
+@keyframes appear { from {transform:translateY(.3rem); opacity:0} to {transform:none;opacity:1} }
+.result, form { animation:appear .3s ease-out }
+
+/* Keep the title and shoreline in their original positions. */
+.signup {
+  font-size: clamp(1rem, 1.15vw, 1.2rem);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - 3.5rem), 23rem);
+  bottom: max(6.5%, 2.5rem + env(safe-area-inset-bottom));
+}
+.reveal {
+  gap: 1.15rem;
+  min-height: 3.2rem;
+  font-size:clamp(.8125rem,1.08vw,1rem);
+  text-transform:uppercase;
+  letter-spacing:.2em;
+  font-weight:540;
+  position:relative;
+}
+.reveal::after {
+  content:"";
+  position:absolute;
+  bottom:.35rem;
+  left:0;
+  width:100%;
+  height:1px;
+  background:currentColor;
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .32s ease;
+}
+@media (hover:hover) { .reveal:hover::after { transform:scaleX(1) } }
+form, .result { text-shadow:0 2px 4px #0007 }
+main:has(input:focus)::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(transparent 70%, rgba(3,8,15,.5));
+}
+.result {
+  display: grid;
+  place-items: center;
+  min-height: 3.2rem;
+  font-weight: 500;
+  letter-spacing: -.012em;
+  outline: none;
+}
+.error {
+  margin-top: .5rem;
+  font-size: .875rem;
+  line-height: 1.35;
+  color: #ffe1d9;
+}
+.submit:disabled { cursor: wait; opacity: .8 }
+@media (max-height: 560px) {
+  .signup { bottom: max(2%, .5rem + env(safe-area-inset-bottom)) }
+  .intro { top: 32% }
+  .intro p { font-size: 1rem; margin-top: .65rem }
+}
+@media (max-width: 420px) {
+  .submit { font-size: .9375rem; gap: .55rem }
+  form { gap: .65rem }
+  .submit svg { width: 1.375rem }
+}
+@media (max-width: 340px) {
+  .submit svg { display: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
 }
